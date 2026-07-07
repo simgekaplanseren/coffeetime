@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>☕ Sıcacık Kahve Dükkanı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=8">
+</head>
+<body>
+  <div class="coffee-bg" aria-hidden="true">
+    <div class="bean bean-1">🫘</div>
+    <div class="bean bean-2">🫘</div>
+    <div class="bean bean-3">🫘</div>
+    <div class="bean bean-4">🫘</div>
+    <div class="bean bean-5">🫘</div>
+    <div class="bean bean-6">🫘</div>
+    <div class="bean bean-7">🫘</div>
+    <div class="bean bean-8">🫘</div>
+    <div class="coffee-cup-float cup-1">☕</div>
+    <div class="coffee-cup-float cup-2">☕</div>
+    <div class="coffee-cup-float cup-3">🍵</div>
+  </div>
+  <div class="steam steam-1"></div>
+  <div class="steam steam-2"></div>
+  <div class="steam steam-3"></div>
+
+  <div class="game-wrapper">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">☕</span>
+        <h1>Sıcacık Kahve Dükkanı</h1>
+      </div>
+      <div class="header-actions">
+        <button id="helpBtn" class="help-btn" title="Siparişte yardım al">
+          <span>💡</span> Yardım
+        </button>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-icon">🪙</span>
+          <span id="coins">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-icon">⭐</span>
+          <span id="score">0</span>
+        </div>
+        <div class="stat stat-high">
+          <span class="stat-label">En Yüksek</span>
+          <span id="highScore">0</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="customer-section">
+        <div class="shop-window">
+          <div class="window-frame"></div>
+          <div id="customer" class="customer customer-enter">
+            <div class="customer-avatar">🧑</div>
+            <div id="speechBubble" class="speech-bubble">
+              <p id="orderText">Sipariş bekleniyor...</p>
+              <p id="orderDetail" class="order-detail"></p>
+              <div class="bubble-tail"></div>
+            </div>
+          </div>
+          <div id="feedback" class="feedback hidden"></div>
+        </div>
+        <div class="counter"></div>
+      </section>
+
+      <section class="workstation">
+        <h2 class="section-title">Sipariş Hazırla</h2>
+
+        <div id="helpPanel" class="help-panel hidden">
+          <div class="help-panel-header">
+            <span>🧑‍🍳 Barista Yardımı</span>
+            <button id="closeHelpBtn" class="close-help-btn" aria-label="Kapat">✕</button>
+          </div>
+          <p class="help-intro">Müşteri şunu istiyor:</p>
+          <ul id="helpList" class="help-list"></ul>
+          <p class="help-note">Doğru seçenekler parlıyor — tıklayarak seç!</p>
+        </div>
+
+        <div class="selection-grid">
+          <div class="selection-group">
+            <h3>🥤 Bardak</h3>
+            <div class="options" data-type="cup">
+              <button class="option-btn" data-value="glass" type="button">
+                <span class="option-icon">🥛</span>
+                <span>Cam</span>
+              </button>
+              <button class="option-btn" data-value="ceramic" type="button">
+                <span class="option-icon">☕</span>
+                <span>Seramik</span>
+              </button>
+              <button class="option-btn" data-value="togo" type="button">
+                <span class="option-icon">🥤</span>
+                <span>Paket</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="selection-group">
+            <h3>📏 Boyut</h3>
+            <div class="options" data-type="size">
+              <button class="option-btn" data-value="small" type="button">
+                <span class="option-icon">S</span>
+                <span>Küçük</span>
+              </button>
+              <button class="option-btn" data-value="medium" type="button">
+                <span class="option-icon">M</span>
+                <span>Orta</span>
+              </button>
+              <button class="option-btn" data-value="large" type="button">
+                <span class="option-icon">L</span>
+                <span>Büyük</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="selection-group selection-group-wide">
+            <h3>🧪 Malzemeler <span class="group-hint">Menüye bak, tıkla ekle</span></h3>
+            <div class="options options-multi" data-type="ingredients">
+              <button class="option-btn" data-value="espresso" type="button">
+                <span class="option-icon">☕</span>
+                <span>Espresso</span>
+              </button>
+              <button class="option-btn" data-value="water" type="button">
+                <span class="option-icon">💧</span>
+                <span>Su</span>
+              </button>
+              <button class="option-btn" data-value="milk" id="milkIngredientBtn" type="button">
+                <span class="option-icon">🥛</span>
+                <span>Süt</span>
+                <span class="milk-type-label hidden"></span>
+              </button>
+              <button class="option-btn" data-value="chocolate" type="button">
+                <span class="option-icon">🍫</span>
+                <span>Çikolata</span>
+              </button>
+              <button class="option-btn" data-value="foam" type="button">
+                <span class="option-icon">☁️</span>
+                <span>Köpük</span>
+              </button>
+              <button class="option-btn" data-value="matcha" type="button">
+                <span class="option-icon">🍵</span>
+                <span>Matcha Tozu</span>
+              </button>
+            </div>
+            <div id="milkPicker" class="milk-picker hidden">
+              <p class="milk-picker-label">🥛 Süt türü seç:</p>
+              <div class="options milk-options" data-type="milk">
+                <button class="option-btn" data-value="whole" type="button">
+                  <span class="option-icon">🐄</span>
+                  <span>Tam Yağlı</span>
+                </button>
+                <button class="option-btn" data-value="oat" type="button">
+                  <span class="option-icon">🌾</span>
+                  <span>Yulaf</span>
+                </button>
+                <button class="option-btn" data-value="almond" type="button">
+                  <span class="option-icon">🌰</span>
+                  <span>Badem</span>
+                </button>
+                <button class="option-btn" data-value="soy" type="button">
+                  <span class="option-icon">🫘</span>
+                  <span>Soya</span>
+                </button>
+                <button class="option-btn" data-value="none" type="button">
+                  <span class="option-icon">🚫</span>
+                  <span>Sütsüz</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <div class="preview-area">
+            <div id="drinkPreview" class="drink-preview">
+              <div class="cup-scene" id="cupScene">
+                <div id="pourStream" class="pour-stream hidden">
+                  <span id="pourIcon">💧</span>
+                </div>
+                <div id="cupVisual" class="cup-visual cup-empty">
+                  <div class="cup-steam" id="cupSteam">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="cup-body">
+                    <div class="cup-shine"></div>
+                    <div class="cup-layers" id="cupLayers"></div>
+                  </div>
+                  <div class="cup-handle"></div>
+                  <div class="cup-lid"></div>
+                  <div class="cup-sleeve"></div>
+                </div>
+              </div>
+              <div class="ingredient-tags" id="ingredientTags"></div>
+            </div>
+          </div>
+          <div class="action-right">
+            <p id="previewText" class="preview-text">Menüye bak, malzemeleri seç...</p>
+            <button id="serveBtn" class="serve-btn" type="button">
+              <span>🎁 Teslim Et</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="menu-board">
+        <h2>Menü & Tarifler</h2>
+        <ul class="menu-list" id="menuList">
+          <li>
+            <div class="menu-item-head"><span>🍶</span> Latte</div>
+            <div class="menu-item-recipe">Espresso + Süt</div>
+          </li>
+          <li>
+            <div class="menu-item-head"><span>🍫</span> Mocha</div>
+            <div class="menu-item-recipe">Espresso + Süt + Çikolata</div>
+          </li>
+          <li>
+            <div class="menu-item-head"><span>☁️</span> Cappuccino</div>
+            <div class="menu-item-recipe">Espresso + Süt + Köpük</div>
+          </li>
+          <li>
+            <div class="menu-item-head"><span>💧</span> Americano</div>
+            <div class="menu-item-recipe">Espresso + Su</div>
+          </li>
+          <li>
+            <div class="menu-item-head"><span>🍵</span> Matcha</div>
+            <div class="menu-item-recipe">Matcha Tozu + Süt</div>
+          </li>
+        </ul>
+        <div class="menu-tip">
+          <p>💡 Nasıl Oynanır?</p>
+          <p>Müşteri bir içecek söyler — menüdeki tarife bak, malzemeleri bardağa koy!</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <p>Doğru sipariş = <strong>⭐ +10 Coin</strong> · Yanlış = <strong>😢 Müşteri Gider</strong></p>
+    </footer>
+  </div>
+
+  <div id="coinPopup" class="coin-popup hidden">+10 🪙</div>
+
+  <div id="welcomeModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="modal-icon">☕</span>
+      <h2>Hoş Geldin!</h2>
+      <p>Müşteriler bir içecek sipariş eder. Menüdeki <strong>tarife</strong> bakarak doğru malzemeleri bardağa koy!</p>
+      <ul class="modal-steps">
+        <li>👂 Müşteri hangi içeceği istediğini söyler</li>
+        <li>📋 Menüden tarifi kontrol et</li>
+        <li>🥤 Bardak, boyut, malzemeleri seç — Süt'e tıklayınca süt türü çıkar</li>
+        <li>🎁 Teslim et ve coin kazan!</li>
+      </ul>
+      <button id="startBtn" class="serve-btn modal-btn" type="button">Hadi Başlayalım!</button>
+    </div>
+  </div>
+
+  <script src="script.js?v=8"></script>
+</body>
+</html>
